@@ -31,10 +31,10 @@ export const role = 'Undergraduate researcher at Keio University, software engin
 export const lead = 'I work on making language models and databases faster.';
 
 export const intro = [
-  `I do research in the [AI Systems Laboratory](${lab}) at [Keio University](${keio}) in Japan, advised by [Prof. Hideyuki Kawashima](${professor}). Right now I’m focused on LLM inference, especially GPU scheduling and KV cache reuse. I’ve also worked on concurrency control in databases.`,
+  `I’m an undergraduate researcher in the [AI Systems Laboratory](${lab}) at [Keio University](${keio}) in Japan, advised by [Prof. Hideyuki Kawashima](${professor}). My current research focuses on LLM inference, particularly GPU scheduling and KV cache reuse. I’ve also worked on database concurrency control.`,
   'I was born in California, raised in Honolulu, and grew up speaking English and Japanese. Outside the lab, I play the alto saxophone.',
   // Update or delete this line when it stops being true.
-  `I’m looking for summer 2027 internships in ML systems and AI research, preferably in the US, where I don’t need visa sponsorship. [Email me](mailto:${site.email}) if you think I’d be a good fit.`,
+  `I’m looking for Summer 2027 internships in ML systems and AI research, preferably in the US. I don’t require US visa sponsorship. [Email me](mailto:${site.email}) if you think I’d be a good fit.`,
 ];
 
 export const research = {
