@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://leontsu.github.io/sitemap.xml

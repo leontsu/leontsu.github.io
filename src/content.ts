@@ -16,7 +16,7 @@ export const site = {
 export const profiles = [
   { id: 'github', name: 'GitHub', href: 'https://github.com/leontsu' },
   { id: 'linkedin', name: 'LinkedIn', href: 'https://www.linkedin.com/in/leon-tsuboi/' },
-  { id: 'cv', name: 'CV', href: '' }, // a PDF saved as public/cv.pdf would be '/cv.pdf'
+  { id: 'cv', name: 'Resume', href: '/leon-tsuboi-resume.pdf' }, // the file is in public/
   { id: 'email', name: 'Email', href: `mailto:${site.email}` },
 ] as const;
 
@@ -31,16 +31,16 @@ export const role = 'Undergraduate researcher at Keio University, software engin
 export const lead = 'I work on making language models and databases faster.';
 
 export const intro = [
-  `I do research in the [AI Systems Laboratory](${lab}) at [Keio University](${keio}) in Japan, advised by [Prof. Hideyuki Kawashima](${professor}). Right now I’m focused on LLM inference, and I’ve also worked on database systems.`,
+  `I do research in the [AI Systems Laboratory](${lab}) at [Keio University](${keio}) in Japan, advised by [Prof. Hideyuki Kawashima](${professor}). Right now I’m focused on LLM inference, especially GPU scheduling and KV cache reuse. I’ve also worked on concurrency control in databases.`,
   'I was born in California, raised in Honolulu, and grew up speaking English and Japanese. Outside the lab, I play the alto saxophone.',
   // Update or delete this line when it stops being true.
-  `I’m looking for internships in ML systems and AI research, preferably in the US. [Email me](mailto:${site.email}) if you think I’d be a good fit.`,
+  `I’m looking for internships in ML systems and AI research, preferably in the US, where I don’t need visa sponsorship. [Email me](mailto:${site.email}) if you think I’d be a good fit.`,
 ];
 
 export const research = {
   title: 'Research',
   own: 'Projects',
-  others: 'Reproduction of published work',
+  others: 'Reproduction and optimization',
 };
 
 export const music = {
@@ -61,7 +61,7 @@ export const serving = {
   short: 'LLM serving',
   name: 'Keeping language models responsive on shared GPUs',
   when: 'Since July 2026',
-  credit: ['Ongoing. No public results or code yet.'],
+  credit: ['Ongoing research'],
   summary:
     'One language model can reuse the cache another built while reading a prompt, but the cache has to be converted first. That conversion competes for GPUs that are already answering other requests. I designed a scheduling strategy in vLLM, an LLM serving engine, that runs the conversion alongside those requests, with the aim of keeping them responsive.',
   results: [] as string[],
@@ -128,12 +128,12 @@ export const c2c = {
   short: 'Cache-to-Cache reproduction',
   name: 'Reproducing Cache-to-Cache',
   when: '2026',
-  credit: [`The [original paper](${c2cPaper}) is by Tianyu Fu et al. (ICLR 2026). I’m not one of its authors.`],
+  credit: [`Independent reproduction of [Cache-to-Cache by Tianyu Fu et al.](${c2cPaper}) (ICLR 2026)`],
   summary:
     'Cache-to-Cache lets one language model pass its cache straight to another. I reran the accuracy tests in one of the paper’s results tables, using a harness I built around the authors’ code and checkpoints. Separately, I wrote a faster GPU kernel in Triton for reusing the cache.',
   results: [
     'Cache-to-Cache’s accuracy came within one percentage point of the paper in all 12 model and benchmark combinations.',
-    'My kernel lowered time to first token by 53%, from 23.9 ms to 11.2 ms.',
+    'My kernel cut time to first token by 53% compared with my previous converter, from 23.9 ms to 11.2 ms.',
   ],
   fine: 'Timing measured on one setup: NVIDIA H100, 1K-token inputs, source cache already in GPU memory. The kernel isn’t in the public repository.',
   links: [
@@ -151,7 +151,7 @@ export const c2c = {
     },
     {
       title: 'My optimization',
-      text: 'Separately, I wrote a Triton kernel for cross-model cache reuse. Time to first token fell from 23.9 ms to 11.2 ms on an NVIDIA H100, with 1K-token inputs and the source cache already in GPU memory. The kernel isn’t in the public repository.',
+      text: 'Separately, I wrote a Triton kernel for cross-model cache reuse. Compared with my previous cache converter, using identical weights, time to first token fell from 23.9 ms to 11.2 ms on an NVIDIA H100, with 1K-token inputs and the source cache already in GPU memory. The kernel isn’t in the public repository.',
     },
   ],
 };
@@ -173,11 +173,11 @@ export const experience = [
     what: 'Research on database systems, and on LLM inference since July 2026.',
   },
   {
-    when: 'Oct – Dec 2025',
+    when: 'Oct 2025 – Jan 2026',
     where: 'Keio University',
     href: keio,
     role: 'Student Assistant for Algorithm Science',
-    what: 'Supported a class of 35 students.',
+    what: 'Mentored 35 students in algorithmic problem-solving and helped write exam questions.',
   },
   {
     when: 'Oct 2025',
@@ -194,12 +194,12 @@ export const education = [
     where: 'Keio University, Shonan Fujisawa Campus',
     href: 'https://www.keio.ac.jp/en/sfc/',
     role: 'B.A. in Environment and Information Studies',
-    what: 'Computer science focus. Expected graduation September 2028.',
+    what: 'Computer science focus. GPA 3.92/4.00. Expected graduation September 2028.',
   },
 ];
 
 export const skills = [
-  { when: 'Languages', what: 'Python, C++, C, SQL' },
+  { when: 'Languages', what: 'Python, C++, C, Java, SQL, JavaScript' },
   { when: 'GPU and ML', what: 'CUDA, Triton, PyTorch, vLLM, cuBLAS, NCCL, Nsight Systems, Nsight Compute' },
-  { when: 'Systems', what: 'MPI, Linux, Docker, AWS, Git' },
+  { when: 'Systems', what: 'MPI, OpenMP, Linux, Docker, AWS, Git' },
 ];

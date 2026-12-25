@@ -1,7 +1,7 @@
 ---
-// Every link goes through here. Other websites open in a new tab; this site's own pages do not.
+// Every link goes through here. Other websites and PDFs open in a new tab; this site's own pages do not.
 interface Props { href: string; class?: string; title?: string }
 const { href, ...rest } = Astro.props;
-const away = /^https?:/.test(href);
+const away = /^https?:|\.pdf$/.test(href);
 ---
 <a href={href} {...rest} {...(away && { target: '_blank', rel: 'noopener' })}><slot />{away && <i class="sr"> (opens in a new tab)</i>}</a>

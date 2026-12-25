@@ -10,7 +10,7 @@ const shown = profiles.filter((p) => p.href || !Astro.site);
   {
     shown.map((p) => {
       const icon = p.id === 'cv'
-        ? <b aria-hidden="true">CV</b>
+        ? <b aria-hidden="true">{p.name}</b>
         : <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[p.id]} /></svg>;
       return (
         <li>

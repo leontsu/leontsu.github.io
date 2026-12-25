@@ -18,7 +18,7 @@ npm run preview   # serves dist/ exactly as it will be published
 All the words and links are in **`src/content.ts`**. Change the text, save, and the pages update.
 
 - **A project:** edit `serving`, `saros` or `c2c`. `summary`, `results` and `fine` appear on the homepage, `parts` on `/research/`, and `name`, `when`, `credit` and `links` on both. Keep a result's conditions beside its number, and name the authors of any method that isn't yours.
-- **Your CV:** save a public-safe PDF as `public/cv.pdf`, then set the `cv` line in `profiles` to `/cv.pdf`.
+- **Your resume:** replace `public/leon-tsuboi-resume.pdf`, keeping the name. It is public, so leave out your phone number and anything unpublished.
 - **Skills:** `skills`.
 - **Your photo:** save it as `src/photo/photo.jpg` (or `.png`, `.webp`). It is cropped to 4:5, and location data in the file is not published.
 - **LinkedIn and other logos:** paste the address into `profiles`. Delete a line to drop that logo.
@@ -40,7 +40,7 @@ To build the public version yourself, set the address, which link previews need:
 SITE_URL=https://leontsu.github.io npm run build
 ```
 
-Building with `SITE_URL` also leaves out any logo that has no link yet. For a custom domain, change `SITE_URL` in the workflow too.
+Building with `SITE_URL` also leaves out any logo that has no link yet. For a custom domain, change `SITE_URL` in the workflow, and the addresses in `public/robots.txt` and `public/sitemap.xml`.
 
 ## Keep private
 
