@@ -1,0 +1,11 @@
+---
+// Plain text with two extras: [words](address) for a link and **words** for bold.
+import Link from './Link.astro';
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/).filter(Boolean).map((p) => {
+  const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+  if (link) return { text: link[1], href: link[2] };
+  return p.startsWith('**') ? { text: p.slice(2, -2), bold: true } : { text: p };
+});
+---
+{parts.map((p) => (p.href ? <Link href={p.href}>{p.text}</Link> : p.bold ? <b>{p.text}</b> : p.text))}

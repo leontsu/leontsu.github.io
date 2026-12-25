@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/home.css';
+import Link from '../components/Link.astro';
+import Photo from '../components/Photo.astro';
+import Profiles from '../components/Profiles.astro';
+import Rich from '../components/Rich.astro';
+import { site, profiles, role, lead, intro, research, serving, c2c, saros, music, experience, education, skills } from '../content';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  description: site.description,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Keio University' },
+  worksFor: { '@type': 'Organization', name: 'TRADOM Inc.' },
+  knowsAbout: ['Machine learning systems', 'LLM inference', 'Database concurrency control'],
+  sameAs: profiles.filter((p) => p.href && p.id !== 'email').map((p) => p.href),
+  ...(Astro.site && { url: Astro.site.href }),
+};
+const groups = [
+  { title: research.own, items: [serving, saros] },
+  { title: research.others, items: [c2c] },
+];
+const history = [
+  { id: 'experience', title: 'Experience', items: experience },
+  { id: 'education', title: 'Education', items: education },
+];
+---
+
+<Base title={site.title} description={site.description} path="/">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  <div class="home">
+    <header class="top">
+      <div class="who"><h1>{site.name}</h1><p class="role">{role}</p></div>
+      <nav aria-label="Main">
+        <a href="#research">Research</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+      </nav>
+      <div class="intro" id="main" tabindex="-1"><p class="lead">{lead}</p>{intro.map((t) => <p><Rich text={t} /></p>)}<Profiles /></div>
+      <Photo />
+    </header>
+
+    <main>
+      <section id="research" aria-labelledby="h-research">
+        <h2 id="h-research">{research.title}</h2>
+        <div class="groups">
+          {groups.map((g) => (
+            <h3 class="group">{g.title}</h3>
+            <ul class="projects">
+              {g.items.map((p) => (
+                <li>
+                  <p class="when">{p.when}</p>
+                  <div>
+                    <h4>{p.name}</h4>
+                    {p.credit.map((c) => <p class="credit"><Rich text={c} /></p>)}
+                    <p><Rich text={p.summary} /></p>
+                    {p.results.length > 0 && <ul class="results">{p.results.map((r) => <li>{r}</li>)}</ul>}
+                    {p.fine && <p class="fine">{p.fine}</p>}
+                    <p class="links">
+                      <a href={`/research/#${p.id}`}>Details<i class="sr">, {p.name}</i></a>
+                      {p.links.map((l) => <Link href={l.href}>{l.label}<i class="sr">, {p.name}</i></Link>)}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
+
+      {history.map((h) => (
+        <section id={h.id} aria-labelledby={`h-${h.id}`}>
+          <h2 id={`h-${h.id}`}>{h.title}</h2>
+          <ul class="jobs">
+            {h.items.map((j) => (
+              <li><p class="when">{j.when}</p><div><p><b><Link href={j.href}>{j.where}</Link></b>, {j.role}</p><p class="what">{j.what}</p></div></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <section id="skills" aria-labelledby="h-skills">
+        <h2 id="h-skills">Skills</h2>
+        <ul class="jobs skills">{skills.map((k) => <li><p class="when">{k.when}</p><p>{k.what}</p></li>)}</ul>
+      </section>
+
+      <section class="aside" id="music" aria-labelledby="h-music">
+        <h2 id="h-music">{music.title}</h2>
+        <p class="prose">{music.text}</p>
+      </section>
+    </main>
+
+    <footer><a class="mail" href={`mailto:${site.email}`}>{site.email}</a><Profiles /></footer>
+  </div>
+</Base>

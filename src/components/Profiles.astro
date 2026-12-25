@@ -1,0 +1,24 @@
+---
+// A row of logos. A profile without an address is a faded slot in the preview and is left out of the public build.
+import Link from './Link.astro';
+import { icons } from '../lib/icons';
+import { profiles } from '../content';
+const shown = profiles.filter((p) => p.href || !Astro.site);
+---
+
+<ul class="profiles" aria-label="Profiles and contact">
+  {
+    shown.map((p) => {
+      const icon = p.id === 'cv'
+        ? <b aria-hidden="true">CV</b>
+        : <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[p.id]} /></svg>;
+      return (
+        <li>
+          {p.href
+            ? <Link href={p.href} title={p.name}>{icon}<i class="sr">{p.name}</i></Link>
+            : <span title={`${p.name}: add your link in src/content.ts`}>{icon}<i class="sr">{p.name}, link not added yet</i></span>}
+        </li>
+      );
+    })
+  }
+</ul>

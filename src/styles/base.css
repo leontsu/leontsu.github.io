@@ -1,0 +1,58 @@
+@font-face { font-family: Commissioner; src: url(/fonts/commissioner.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Brygada; src: url(/fonts/brygada.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --ink: #1d2433;
+  --soft: #4f5867;
+  --line: #c9d0d3;
+  --link: #1f5c7a;
+  --paper: #fafbfb;
+  --sans: Commissioner, system-ui, sans-serif;
+  --serif: Brygada, Georgia, serif;
+}
+
+::selection { background: #cfe0e8; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  html.lenis { scroll-behavior: auto; }
+  @view-transition { navigation: auto; }
+}
+
+* { box-sizing: border-box; }
+section { scroll-margin-top: 20px; }
+[tabindex="-1"]:focus { outline: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--sans);
+  font-variant-numeric: lining-nums;
+  font-synthesis: none;
+  word-spacing: 0.04em;
+}
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+i, cite { font-style: normal; }
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+b { font-weight: 600; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.profiles { display: flex; flex-wrap: wrap; margin-left: -11px; }
+.profiles a, .profiles span { display: grid; place-items: center; width: 44px; height: 44px; }
+.profiles svg { width: 22px; height: 22px; fill: var(--ink); }
+.profiles a:hover svg { fill: var(--link); }
+.profiles span svg, .profiles span b { opacity: 0.28; }
+.profiles b { font: 700 18px/1 var(--sans); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 12px; background: var(--paper); padding: 10px 14px; z-index: 1; }
+.skip:focus { left: 12px; }
+
+@media print {
+  body { background: #fff; font-size: 10pt; }
+  nav, .skip, .photo.empty, .profiles span { display: none !important; }
+  li, footer { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+}

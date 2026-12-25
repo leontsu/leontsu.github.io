@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/research.css';
+import { site, serving, c2c, saros } from '../content';
+import Link from '../components/Link.astro';
+import Rich from '../components/Rich.astro';
+import Profiles from '../components/Profiles.astro';
+
+const projects = [
+  { ...serving, kind: 'Research project' },
+  { ...saros, kind: 'Research project' },
+  { ...c2c, kind: 'Reproduction of published work' },
+];
+---
+
+<Base title={`Research, ${site.name}`} description="Leon Tsuboi’s research on LLM serving and database concurrency control, and a reproduction of Cache-to-Cache by Fu et al." path="/research/">
+  <div class="page">
+    <header class="row top">
+      <p class="back"><a href="/">{site.name}</a></p>
+      <nav aria-label="Main"><a href="/research/" aria-current="page">Research</a><a href="/#experience">Experience</a><a href="/#skills">Skills</a></nav>
+      <div class="body">
+        <h1>Research</h1>
+        <ul class="contents" aria-label="On this page">{[serving, saros, c2c].map((p) => <li><a href={`#${p.id}`}>{p.short}</a></li>)}</ul></div>
+    </header>
+    <main id="main">
+      {projects.map((p) => (
+        <section class="row" id={p.id} aria-labelledby={`t-${p.id}`}>
+          <div class="gut meta"><p class="name">{p.kind}</p><p class="when">{p.when}</p></div>
+          <div class="body">
+            <h2 id={`t-${p.id}`}>{p.name}</h2>
+            {'paper' in p && <p class="credit">“{p.paper}”</p>}
+            {p.credit.map((c) => <p class="credit"><Rich text={c} /></p>)}
+            {p.links.length > 0 && <ul class="links">{p.links.map((l) => <li><Link href={l.href}>{l.label}</Link></li>)}</ul>}
+            <dl class="parts">{p.parts.map((x) => <div><dt>{x.title}</dt><dd><Rich text={x.text} /></dd></div>)}</dl>
+          </div>
+        </section>
+      ))}
+    </main>
+    <footer class="row"><div class="body"><p><a href="/">Back to the homepage</a></p><Profiles /></div></footer>
+  </div>
+</Base>
