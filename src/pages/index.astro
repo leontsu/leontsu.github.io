@@ -15,7 +15,7 @@ const person = {
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Keio University' },
   worksFor: { '@type': 'Organization', name: 'TRADOM Inc.' },
   knowsAbout: ['Machine learning systems', 'LLM inference', 'Database concurrency control'],
-  sameAs: profiles.filter((p) => p.href && p.id !== 'email').map((p) => p.href),
+  sameAs: profiles.filter((p) => p.href.startsWith('https:')).map((p) => p.href),
   ...(Astro.site && { url: Astro.site.href }),
 };
 const groups = [
